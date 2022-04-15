@@ -1,4 +1,4 @@
-As of now there's not a lot of testers so best practices are not a defined thing.\
+As of currently there are not a lot of testers beyond myself, so best practices are not an **actually** defined thing.\
 These are just practices that I've found to fit my needs.
 
 # Scene Structure:
@@ -26,6 +26,16 @@ The scene structure really depends on your rig's assets, so this is just an exam
 ```
 The nodes that should be rendered on top are the most deep nested.
 
+# Poselib Structure
+This is how I envision a structure for a complex poselib, but you're free to experiment.
+Filters: full body, upper body, lower body, head.
+Templates: left, 34left, front, 34right, right.
+Collections: default, hands, expressions.
+
+# Pose Options
+Queue key is useful so that when you key a pose you don't have to manually fix the previous keys to begin the interpolation at a fixed time.\
+Key template takes away the need to key every property in a pose where the scene's pose should'nt bleed in.\
+Don't key on duplicate will make the animation less confusing as it only keys on change.
 
 # Batch Key consistent properties.
 Some templates and poses need to be complex with a lot properties so they don't end up posing half-way throw and the previous pose bleeds throw the current one.\
